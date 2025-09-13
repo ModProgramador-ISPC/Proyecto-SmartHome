@@ -15,3 +15,12 @@ class Vivienda:
         if id is not None:
             if not isinstance(id, int) or id <= 0:
                 raise ValueError("El id debe ser un entero positivo o None")
+            
+    def agregar_habitacion(self, habitacion):
+        self.habitaciones.append(habitacion)
+        
+    def eliminar_habitacion(self, habitacion_id):
+        for h in self.habitaciones:
+            if h.id == habitacion_id:
+                self.habitaciones.remove(h)
+                break
