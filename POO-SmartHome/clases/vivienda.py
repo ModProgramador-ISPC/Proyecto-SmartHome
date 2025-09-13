@@ -3,7 +3,7 @@ class Vivienda:
         self.id = id
         self.nombre = nombre
         self.habitaciones =  []
-        self.dispositivos = []
+        self.usuarios = []
 
 
         if not isinstance(nombre, str):
@@ -23,4 +23,13 @@ class Vivienda:
         for h in self.habitaciones:
             if h.id == habitacion_id:
                 self.habitaciones.remove(h)
+                break
+
+    def agregar_usuario(self, usuario):
+        self.usuarios.append(usuario)
+        
+    def eliminar_usuario(self, usuario_id):
+        for h in self.usuarios:
+            if h.id == usuario_id:
+                self.usuarios.remove(h)
                 break
