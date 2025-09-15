@@ -29,7 +29,7 @@ def test_modificar_roles():
     admin.modificar_roles(usuario, "admin")
 
     
-    assert usuario.rol == "editor"
+    assert usuario.rol == "admin"
 
 
 def test_eliminar_usuario():
