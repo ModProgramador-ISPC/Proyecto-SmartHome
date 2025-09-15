@@ -1,10 +1,11 @@
 from .automatizaciones import Automatizacion
 class Usuario:
-    def __init__(self, dni: int, nombre: str, apellido: str, telefono: str, rol: str, viviendas: list = [], automatizaciones: list = []):
+    def __init__(self, dni: int, nombre: str, apellido: str, password: str, telefono: str, rol: str, viviendas: list = [], automatizaciones: list = []):
 
         self.__dni = dni
         self.__nombre = nombre
         self.__apellido = apellido
+        self.__password = password
         self.__telefono = telefono
         self.__rol = rol
         self.viviendas = viviendas
@@ -33,6 +34,14 @@ class Usuario:
     @apellido.setter
     def apellido(self, apellido: str):
         self.__apellido = apellido
+
+    @property
+    def password(self):
+        return self.__password
+
+    @password.setter
+    def password(self, password: str):
+        self.__password = password
 
     @property
     def telefono(self):
