@@ -1,14 +1,14 @@
 from .automatizaciones import Automatizacion
 class Usuario:
-    def __init__(self, dni: int, nombre: str, apellido: str, telefono: str, rol: str):
+    def __init__(self, dni: int, nombre: str, apellido: str, telefono: str, rol: str, viviendas: list = [], automatizaciones: list = []):
 
         self.__dni = dni
         self.__nombre = nombre
         self.__apellido = apellido
         self.__telefono = telefono
         self.__rol = rol
-        self.viviendas = []
-        self.automatizaciones = []
+        self.viviendas = viviendas
+        self.automatizaciones = automatizaciones
 
     @property
     def dni(self):
