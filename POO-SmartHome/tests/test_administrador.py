@@ -1,5 +1,6 @@
 import pytest
-from clases import Administrador, Usuario, Vivienda
+from clases.administrador import Administrador
+from clases.usuario import Usuario
 
 def test_modificar_roles():
    
@@ -9,8 +10,7 @@ def test_modificar_roles():
         apellido="System",
         password="1234",
         telefono=111111,
-        rol="admin",
-        field="super"
+        rol="admin"
     )
 
     usuario = Usuario(
@@ -40,8 +40,7 @@ def test_eliminar_usuario():
         apellido="System",
         password="1234",
         telefono=111111,
-        rol="admin",
-        field="super"
+        rol="admin"
     )
 
     usuario = Usuario(

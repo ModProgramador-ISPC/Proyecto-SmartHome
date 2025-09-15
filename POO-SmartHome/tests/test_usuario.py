@@ -2,12 +2,13 @@ import pytest
 from clases.usuario import Usuario
 from clases.vivienda import Vivienda
 
-usuario = Usuario(27346748,'nombre','apellido',3585768264,'admin')
+usuario = Usuario(27346748,'nombre','apellido', '123',3585768264,'admin')
 
 def test_usuario():
     assert usuario.dni == 27346748, 'no es correcta '
     assert usuario.nombre == 'nombre', 'no es correcta '
     assert usuario.apellido == 'apellido', 'no es correcta '
+    assert usuario.password == '123', 'no es correcta '
     assert usuario.telefono == 3585768264, 'no es correcta '
     assert usuario.rol == 'admin', 'no es correcta '
 
