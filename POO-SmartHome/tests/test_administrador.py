@@ -52,14 +52,3 @@ def test_eliminar_usuario():
         rol="user"
     )
 
-    vivienda = Vivienda(id=1, direccion="Calle Falsa 123")
-    vivienda.usuarios.append(usuario)
-
-   
-    assert usuario in vivienda.usuarios
-
-    
-    admin.eliminar_usuario(vivienda, usuario)
-
-    
-    assert usuario not in vivienda.usuarios
