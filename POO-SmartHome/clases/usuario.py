@@ -1,6 +1,6 @@
 from .automatizaciones import Automatizacion
 class Usuario:
-    def __init__(self, dni: int, nombre: str, apellido: str, password: str, telefono: str, rol: str, viviendas: list = [], automatizaciones: list = []):
+    def __init__(self, dni: int, nombre, apellido: str, password: str, telefono: str, rol: str, viviendas: list = [], automatizaciones: list = []):
 
         self.__dni = dni
         self.__nombre = nombre
@@ -10,6 +10,35 @@ class Usuario:
         self.__rol = rol
         self.viviendas = viviendas
         self.automatizaciones = automatizaciones
+
+        if not isinstance(nombre, str):
+            raise ValueError("El nombre debe ser una cadena de texto")
+
+        if nombre.strip() == "":
+            raise ValueError("El nombre no puede estar vacío")
+        
+        if not isinstance(apellido, str):
+            raise ValueError("El nombre debe ser una cadena de texto")
+
+        if apellido.strip() == "":
+            raise ValueError("El apellido no puede estar vacío")
+
+        if not isinstance(password, str):
+            raise ValueError("El password debe ser una cadena de texto")
+
+        if len(password.strip()) < 8:
+            raise ValueError("El password debe tener mas de 7 caracteres")
+
+        
+        if not isinstance(dni, int) or dni <= 0:
+                raise ValueError("El id debe ser un entero positivo o None")
+  
+        if not isinstance(telefono, int) or telefono <= 0:
+                raise ValueError("El telefono debe ser un entero positivo o None")
+  
+        if rol.strip() != "admin" and rol.strip() != 'user':
+            raise ValueError("El rol debe ser admin o user")
+
 
     @property
     def dni(self):
