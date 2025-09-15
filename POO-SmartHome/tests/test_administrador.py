@@ -32,24 +32,3 @@ def test_modificar_roles():
     assert usuario.rol == "admin"
 
 
-def test_eliminar_usuario():
-    
-    admin = Administrador(
-        dni=1,
-        nombre="Admin",
-        apellido="System",
-        password="12345678",
-        telefono=111111,
-        rol="admin"
-    )
-
-    usuario = Usuario(
-        dni=2,
-        nombre="Juan",
-        apellido="Pérez",
-        password="12345678",
-        telefono=222222,
-        rol="user"
-    )
-    
-
