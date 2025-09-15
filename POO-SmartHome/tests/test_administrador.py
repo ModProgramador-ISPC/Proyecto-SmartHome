@@ -8,7 +8,7 @@ def test_modificar_roles():
         dni=1,
         nombre="Admin",
         apellido="System",
-        password="1234",
+        password="12345678",
         telefono=111111,
         rol="admin"
     )
@@ -17,7 +17,7 @@ def test_modificar_roles():
         dni=2,
         nombre="Juan",
         apellido="Pérez",
-        password="abcd",
+        password="12345678",
         telefono=222222,
         rol="user"
     )
@@ -26,7 +26,7 @@ def test_modificar_roles():
     assert usuario.rol == "user"
 
    
-    admin.modificar_roles(usuario, "editor")
+    admin.modificar_roles(usuario, "admin")
 
     
     assert usuario.rol == "editor"
@@ -38,7 +38,7 @@ def test_eliminar_usuario():
         dni=1,
         nombre="Admin",
         apellido="System",
-        password="1234",
+        password="12345678",
         telefono=111111,
         rol="admin"
     )
@@ -47,7 +47,7 @@ def test_eliminar_usuario():
         dni=2,
         nombre="Juan",
         apellido="Pérez",
-        password="abcd",
+        password="12345678",
         telefono=222222,
         rol="user"
     )
