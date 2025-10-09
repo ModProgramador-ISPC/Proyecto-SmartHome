@@ -1,7 +1,7 @@
 import pytest
 
-from clases.habitacion import Habitacion
-from clases.dispositivo import Dispositivo
+from dominio.habitacion import Habitacion
+from dominio.dispositivo import Dispositivo
 
 habitacion = Habitacion('cocina', 1)
 def test_crear_habitacion():

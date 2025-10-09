@@ -1,15 +1,15 @@
 import pytest
-from clases.usuario import Usuario
-from clases.vivienda import Vivienda
+from dominio.usuario import Usuario
+from dominio.vivienda import Vivienda
 
-usuario = Usuario(123456789,'nombre','apellido', '12345678',3585672597,'admin')
+usuario = Usuario(123456789,'nombre','apellido','3585672597', '12345678','admin')
 
 def test_usuario():
     assert usuario.dni == 123456789, 'La prueba de dni fallo'
     assert usuario.nombre == 'nombre', 'La prueba de nombre fallo'
     assert usuario.apellido == 'apellido', 'La prueba de apellido fallo'
+    assert usuario.telefono == '3585672597', 'La prueba de telefono fallo'
     assert usuario.password == '12345678', 'La prueba de password fallo'
-    assert usuario.telefono == 3585672597, 'La prueba de telefono fallo'
     assert usuario.rol == 'admin', 'La prueba de rol fallo'
 
 #Clase para prueva de lista de viviendas

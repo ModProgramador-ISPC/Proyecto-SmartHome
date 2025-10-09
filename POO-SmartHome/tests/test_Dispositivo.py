@@ -1,5 +1,5 @@
 import pytest
-from clases.dispositivo import Dispositivo
+from dominio.dispositivo import Dispositivo
 
 cafetera = Dispositivo ("cafetera", "hitachi", "slim", True, "electrodomestico")
 

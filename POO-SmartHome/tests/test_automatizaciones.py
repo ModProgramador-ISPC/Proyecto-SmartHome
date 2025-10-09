@@ -1,5 +1,5 @@
 import pytest
-from clases.automatizaciones import Automatizacion
+from dominio.automatizaciones import Automatizacion
 
 def test_crear_automatizacion():
     auto = Automatizacion(id=1, nombre="luces", dispositivos=["lampara", "ventilador"])
