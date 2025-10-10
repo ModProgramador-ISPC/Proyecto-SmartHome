@@ -1,5 +1,5 @@
 import pytest
-from clases.vivienda import Vivienda
+from dominio.vivienda import Vivienda
 
 def test_crear_vivienda_basica():
     v = Vivienda("Casa Centro")

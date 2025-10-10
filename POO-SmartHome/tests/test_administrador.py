@@ -1,6 +1,6 @@
 import pytest
-from clases.administrador import Administrador
-from clases.usuario import Usuario
+from dominio.administrador import Administrador
+from dominio.usuario import Usuario
 
 def test_modificar_roles():
    
@@ -30,5 +30,3 @@ def test_modificar_roles():
 
     
     assert usuario.rol == "admin"
-    
-
