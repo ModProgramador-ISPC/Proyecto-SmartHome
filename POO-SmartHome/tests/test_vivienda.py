@@ -58,8 +58,8 @@ def test_agregar_usuario_valido():
 
 def test_eliminar_usuario_por_id():
     v = Vivienda("Casa centro")
-    u1 = HabitacionPrueba(1, "Ruben")
-    u2 = HabitacionPrueba(2, "Diego")
+    u1 = UsuarioPrueba(1, "Ruben")
+    u2 = UsuarioPrueba(2, "Diego")
     v.agregar_usuario(u1)
     v.agregar_usuario(u2)
 
