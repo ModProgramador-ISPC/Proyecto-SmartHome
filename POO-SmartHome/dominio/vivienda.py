@@ -1,6 +1,6 @@
 class Vivienda:
     def __init__(self, nombre: str, id: int = None):
-        self.id = id
+        self.__id = id
         self.nombre = nombre
         self.habitaciones =  []
         self.usuarios = []
@@ -16,6 +16,21 @@ class Vivienda:
             if not isinstance(id, int) or id <= 0:
                 raise ValueError("El id debe ser un entero positivo o None")
             
+
+
+# Encapsulamiento
+    @property
+    def id(self):
+        return self.__id
+
+    @id.setter
+    def id(self, id_: int):
+        if not isinstance(id_, int) or id_ <= 0:
+            raise ValueError("El id debe ser un entero positivo")
+        self.__id = id_
+
+
+            
     def agregar_habitacion(self, habitacion):
         self.habitaciones.append(habitacion)
         
@@ -25,11 +40,21 @@ class Vivienda:
                 self.habitaciones.remove(h)
                 break
 
+
     def agregar_usuario(self, usuario):
         self.usuarios.append(usuario)
         
     def eliminar_usuario(self, usuario_id):
-        for h in self.usuarios:
-            if h.id == usuario_id:
-                self.usuarios.remove(h)
+        for u in self.usuarios:
+            if u.id == usuario_id:
+                self.usuarios.remove(u)
                 break
+
+
+    def obtener_info(self):
+        return {
+            "id": self.id,
+            "nombre": self.nombre,
+            "habitaciones": [h.nombre for h in self.habitaciones if hasattr(h, 'nombre')],
+            "usuarios": [u.nombre for u in self.usuarios if hasattr(u, 'nombre')]
+        }
