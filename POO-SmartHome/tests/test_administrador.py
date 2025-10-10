@@ -30,3 +30,5 @@ def test_modificar_roles():
 
     
     assert usuario.rol == "admin"
+    
+
