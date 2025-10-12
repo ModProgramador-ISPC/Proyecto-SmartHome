@@ -9,37 +9,19 @@ class Usuario:
         self.__password = password
         self.__rol = rol
         self.viviendas = viviendas
-        self.automatizaciones = automatizaciones
 
         if not isinstance(nombre, str):
             raise ValueError("El nombre debe ser una cadena de texto")
 
         if nombre.strip() == "":
             raise ValueError("El nombre no puede estar vacío")
-        
-        if not isinstance(apellido, str):
-            raise ValueError("El nombre debe ser una cadena de texto")
 
         if apellido.strip() == "":
             raise ValueError("El apellido no puede estar vacío")
 
-        # if not isinstance(password, str):
-        #     raise ValueError("El password debe ser una cadena de texto")
-
-        # if len(password.strip()) < 8:
-        #     raise ValueError("El password debe tener mas de 7 caracteres")
-
-        
         if not isinstance(dni, int) or dni <= 0:
                 raise ValueError("El id debe ser un entero positivo o None")
   
-        # if not isinstance(telefono, int) or telefono <= 0:
-        #         raise ValueError("El telefono debe ser un entero positivo o None")
-  
-        #if rol.strip() != "admin" and rol.strip() != 'user':
-        #    raise ValueError("El rol debe ser admin o user")
-
-
     @property
     def dni(self):
         return self.__dni
@@ -95,13 +77,4 @@ class Usuario:
         for vivienda in self.viviendas:
             if vivienda.id == vivienda_id:
                 self.viviendas.remove(vivienda)
-                break
-
-    def agregar_automatizacion(self, id, nombre_automatizacion, lista_dispositivos):
-        self.automatizaciones.append(Automatizacion(id, nombre_automatizacion, lista_dispositivos))
-
-    def eliminar_automatizacion(self, automatizacion_id):
-        for automatizacion in self.automatizaciones:
-            if automatizacion.id == automatizacion_id:
-                self.automatizaciones.remove(automatizacion)
                 break
