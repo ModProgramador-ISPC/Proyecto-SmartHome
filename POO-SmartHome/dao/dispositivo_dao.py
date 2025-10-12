@@ -1,6 +1,6 @@
 from conn.conexion_bd import connect_to_mysql 
 import mysql.connector
-from .interfaces.dispositivo_interfaz import DataAccessDao
+from dao.interfaces.data_access_dao import DataAccessDao
 from dominio.dispositivo import Dispositivo
 from mysql.connector import errorcode
 
@@ -27,7 +27,16 @@ class DispositivoDao(DataAccessDao):
                 query = "SELECT * FROM dispositivos"
                 cursor.execute(query)
                 rows = cursor.fetchall()
-                return [Dispositivo(row[0], row[1], row[2], row[3], row[4], row[5], row[6]) for row in rows]
+                return [Dispositivo(
+                    id=row[0], 
+                    nombre=row[1], 
+                    marca=row[2], 
+                    modelo=row[3], 
+                    estado=bool(row[4]), 
+                    id_tipo=row[5], 
+                    id_habitacion=row[6]) 
+                    for row in rows]
+            
             except mysql.connector.Error as err:
                 raise err
 
