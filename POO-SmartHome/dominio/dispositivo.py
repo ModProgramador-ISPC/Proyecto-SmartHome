@@ -1,16 +1,14 @@
 class Dispositivo:
-    def __init__(self, nombre: str, marca: str, modelo: str, estado: bool, id: int = None, id_tipo: int = None, id_habitacion: int = None):
+    def __init__(self, nombre: str, marca: str, modelo: str, estado: bool, id_tipo: int = None, id_habitacion: int = None, id: int = None):
         self.__id = id
-        self.nombre = nombre
+        self.__nombre = nombre
         if not nombre or str(nombre).strip() == "":
             raise ValueError("El nombre no puede estar vacío")
         self.marca = marca
-        self.modelo = modelo
-        self.estado = estado
-        self.id_tipo = id_tipo
-        self.id_habitacion = id_habitacion
-
-
+        self.__modelo = modelo
+        self.__estado = estado
+        self.__id_tipo = id_tipo
+        self.__id_habitacion = id_habitacion
 
     # Encapsulamiento
     @property
@@ -21,6 +19,45 @@ class Dispositivo:
     def id(self, id_: int):
         self.__id = id_
 
+    @property
+    def nombre(self):
+        return self.__nombre
+
+    @nombre.setter
+    def nombre(self, nombre_: str):
+        self.__nombre = nombre_
+
+    @property
+    def modelo(self):
+        return self.__modelo
+
+    @modelo.setter
+    def modelo(self, modelo_: str):
+        self.__modelo = modelo_
+
+    @property
+    def estado(self):
+        return self.__estado
+
+    @estado.setter
+    def estado(self, estado_: bool):
+        self.__estado = estado_
+
+    @property
+    def id_tipo(self):
+        return self.__id_tipo
+
+    @id_tipo.setter
+    def id_tipo(self, id_tipo_: int):
+        self.__id = id_tipo_
+ 
+    @property
+    def id_habitacion(self):
+        return self.__id_habitacion
+
+    @id_habitacion.setter
+    def id_habitacion(self, id_habitacion_: int):
+        self.__id = id_habitacion_
 
 
     def encender(self):

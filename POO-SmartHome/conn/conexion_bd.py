@@ -21,10 +21,10 @@ logger.addHandler(stream_handler)
 def connect_to_mysql():
     try:
         return mysql.connector.connect(
-    user='root',
-    password='4852375',
+    user='juan79',
+    password='juan79-123',
     host='localhost',
-    database='smarthome'
+    database='bd_python_ispc'
     )
     except mysql.connector.Error as err:
         if err.errno == errorcode.ER_ACCESS_DENIED_ERROR:

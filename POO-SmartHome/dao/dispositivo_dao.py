@@ -28,13 +28,14 @@ class DispositivoDao(DataAccessDao):
                 cursor.execute(query)
                 rows = cursor.fetchall()
                 return [Dispositivo(
-                    id=row[0], 
                     nombre=row[1], 
                     marca=row[2], 
                     modelo=row[3], 
                     estado=bool(row[4]), 
                     id_tipo=row[5], 
-                    id_habitacion=row[6]) 
+                    id_habitacion=row[6],
+                    id=row[0]
+                    ) 
                     for row in rows]
             
             except mysql.connector.Error as err:
@@ -50,6 +51,7 @@ class DispositivoDao(DataAccessDao):
             except mysql.connector.Error as err:
                 raise err
     def update(self, dispositivo: Dispositivo):
+
         with connect_to_mysql() as conn:
             try:
                 cursor = conn.cursor()
