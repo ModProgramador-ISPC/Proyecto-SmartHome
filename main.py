@@ -1,21 +1,6 @@
 
-import sys
-import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), 'POO-SmartHome'))
-
-try:
-    from dominio.usuario import Usuario
-    from dao.usuario_dao import UsuarioDao
-    print("✅ Módulos de BD cargados correctamente")
-    dao = UsuarioDao()
-    BD_REAL = True
-except ImportError as e:
-    print(f"⚠️  Usando memoria temporal: {e}")
-    BD_REAL = False
-    dao = None
-
-class UsuarioTemporal:
+class Usuario:
     def __init__(self, dni, nombre, apellido, telefono, rol="usuario"):
         self.dni = dni
         self.nombre = nombre
@@ -23,17 +8,14 @@ class UsuarioTemporal:
         self.telefono = telefono
         self.rol = rol
 
+# Base de datos en memoria
+usuarios = []
+dispositivos = []
+
 def main():
-    # Crear admin por defecto si no existe
-    if BD_REAL:
-        try:
-            admin = dao.get(99999999)
-            if not admin:
-                admin_default = Usuario(99999999, "Admin", "Sistema", "000000000", "admin123", "admin")
-                dao.create(admin_default)
-                print("✅ Admin por defecto creado")
-        except:
-            print("⚠️  No se pudo crear admin por defecto")
+    # Crear admin por defecto
+    admin = Usuario(99999999, "Admin", "Sistema", "000000000", "admin")
+    usuarios.append(admin)
     
     while True:
         print("\n=== SISTEMA SMART HOME ===")
@@ -48,7 +30,7 @@ def main():
         elif opcion == "2":
             usuario = iniciar_sesion()
             if usuario:
-                if getattr(usuario, 'rol', 'usuario') == "admin":
+                if usuario.rol == "admin":
                     menu_admin(usuario)
                 else:
                     menu_usuario_estandar(usuario)
@@ -65,59 +47,36 @@ def registrar_usuario_estandar():
         nombre = input("Nombre: ")
         apellido = input("Apellido: ")
         telefono = input("Teléfono: ")
-        password = input("Contraseña: ")
         
-        if BD_REAL:
-            # Verificar si ya existe en BD
-            usuario_existente = dao.get(dni)
-            if usuario_existente:
+        # Verificar si ya existe
+        for usuario in usuarios:
+            if usuario.dni == dni:
                 print("Error: Usuario ya registrado")
                 return
-            
-            # Crear en BD real
-            nuevo_usuario = Usuario(dni, nombre, apellido, telefono, password, "usuario")
-            dao.create(nuevo_usuario)
-            print(f"✅ Usuario {nombre} registrado en BD!")
-        else:
-            # Modo temporal
-            nuevo_usuario = UsuarioTemporal(dni, nombre, apellido, telefono, "usuario")
-            print(f"Usuario {nombre} registrado (modo temporal)")
+        
+        # Crear usuario estándar
+        nuevo_usuario = Usuario(dni, nombre, apellido, telefono, "usuario")
+        usuarios.append(nuevo_usuario)
+        print(f"Usuario {nombre} registrado exitosamente!")
         
     except ValueError:
         print("Error: DNI debe ser numérico")
-    except Exception as e:
-        print(f"Error en registro: {e}")
 
 def iniciar_sesion():
     print("\n--- Inicio de Sesión ---")
     try:
         dni = int(input("DNI: "))
-        password = input("Contraseña: ")
         
-        if BD_REAL:
-            # Buscar en BD real
-            usuario = dao.get(dni)
-            if usuario:
-                # Verificar contraseña (simplificado)
-                if hasattr(usuario, 'password') and usuario.password == password:
-                    print(f"✅ ¡Bienvenido {usuario.nombre}!")
-                    return usuario
-                else:
-                    print("Error: Contraseña incorrecta")
-                    return None
-            else:
-                print("Error: Usuario no encontrado")
-                return None
-        else:
-            # Modo temporal (sin verificación de password)
-            print("Modo temporal - login simplificado")
-            return UsuarioTemporal(dni, "Usuario", "Temporal", "000000", "usuario")
+        for usuario in usuarios:
+            if usuario.dni == dni:
+                print(f"¡Bienvenido {usuario.nombre}!")
+                return usuario
+        
+        print("Error: Usuario no encontrado")
+        return None
         
     except ValueError:
         print("Error: DNI debe ser numérico")
-        return None
-    except Exception as e:
-        print(f"Error en login: {e}")
         return None
 
 def menu_usuario_estandar(usuario):
@@ -161,42 +120,96 @@ def consultar_datos_personales(usuario):
     print(f"DNI: {usuario.dni}")
     print(f"Nombre: {usuario.nombre} {usuario.apellido}")
     print(f"Teléfono: {usuario.telefono}")
-    print(f"Rol: {getattr(usuario, 'rol', 'usuario')}")
+    print(f"Rol: {usuario.rol}")
 
 def consultar_dispositivos(usuario):
     print(f"\n--- Dispositivos de {usuario.nombre} ---")
-    print("Consulta de dispositivos - Integrar con módulo de Marcos")
+    if dispositivos:
+        for i, disp in enumerate(dispositivos, 1):
+            print(f"{i}. {disp}")
+    else:
+        print("No hay dispositivos registrados")
 
 def gestionar_dispositivos():
-    print("\n--- Gestión de Dispositivos (CRUD) ---")
-    print("Gestión de dispositivos - Integrar con módulo de Marcos")
+    while True:
+        print("\n--- Gestión de Dispositivos (CRUD) ---")
+        print("1. Crear dispositivo")
+        print("2. Listar dispositivos")
+        print("3. Actualizar dispositivo")
+        print("4. Eliminar dispositivo")
+        print("5. Volver")
+        
+        opcion = input("Seleccione una opción: ")
+        
+        if opcion == "1":
+            nombre = input("Nombre del dispositivo: ")
+            dispositivos.append(nombre)
+            print(f"Dispositivo '{nombre}' creado")
+        elif opcion == "2":
+            print(f"\n--- Todos los Dispositivos ---")
+             if dispositivos:
+                for i, disp in enumerate(dispositivos, 1):
+                    print(f"{i}. {disp}")
+            else:
+                print("No hay dispositivos registrados")
+        elif opcion == "3":
+            if dispositivos:
+                print("Dispositivos:")
+                for i, disp in enumerate(dispositivos, 1):
+                    print(f"{i}. {disp}")
+                try:
+                    idx = int(input("Número a actualizar: ")) - 1
+                    if 0 <= idx < len(dispositivos):
+                        nuevo_nombre = input("Nuevo nombre: ")
+                        dispositivos[idx] = nuevo_nombre
+                        print(f"Dispositivo actualizado a '{nuevo_nombre}'")
+                    else:
+                        print("Número inválido")
+                except ValueError:
+                    print("Debe ingresar un número")
+            else:
+                print("No hay dispositivos para actualizar")
+        elif opcion == "4":
+            if dispositivos:
+                print("Dispositivos:")
+                for i, disp in enumerate(dispositivos, 1):
+                    print(f"{i}. {disp}")
+                try:
+                    idx = int(input("Número a eliminar: ")) - 1
+                    if 0 <= idx < len(dispositivos):
+                        eliminado = dispositivos.pop(idx)
+                        print(f"Dispositivo '{eliminado}' eliminado")
+                    else:
+                        print("Número inválido")
+                except ValueError:
+                    print("Debe ingresar un número")
+            else:
+                print("No hay dispositivos para eliminar")
+        elif opcion == "5":
+            break
+        else:
+            print("Opción inválida")
 
 def cambiar_rol_usuario():
     print("\n--- Cambiar Rol de Usuario ---")
-    if not BD_REAL:
-        print("⚠️  Esta función requiere base de datos real")
-        return
-        
     try:
-        dni = int(input("DNI del usuario a modificar: "))
+        dni = int(input("DNI del usuario: "))
         nuevo_rol = input("Nuevo rol (admin/usuario): ").lower()
         
         if nuevo_rol not in ["admin", "usuario"]:
             print("Error: Rol debe ser 'admin' o 'usuario'")
             return
             
-        usuario = dao.get(dni)
-        if usuario:
-            usuario.rol = nuevo_rol
-            dao.update(usuario)
-            print(f"✅ Rol de {usuario.nombre} cambiado a {nuevo_rol}")
-        else:
-            print("Usuario no encontrado")
+        for usuario in usuarios:
+            if usuario.dni == dni:
+                usuario.rol = nuevo_rol
+                print(f"Rol de {usuario.nombre} cambiado a {nuevo_rol}")
+                return
+        
+        print("Usuario no encontrado")
         
     except ValueError:
         print("Error: DNI debe ser numérico")
-    except Exception as e:
-        print(f"Error cambiando rol: {e}")
 
 if __name__ == "__main__":
     main()
