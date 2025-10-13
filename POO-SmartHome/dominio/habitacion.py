@@ -2,7 +2,7 @@ class Habitacion:
     def __init__(self, nombre: str, id: int = None):
         self.__id = id
         self.__nombre = nombre
-        self.dispositivos = []
+        self.__dispositivos = []
 
 
         if not isinstance(nombre, str):
@@ -26,6 +26,14 @@ class Habitacion:
     @nombre.setter
     def nombre(self, nombre: str):
         self.__nombre = nombre
+
+    @property
+    def dispositivos(self):
+        return self.__dispositivos
+
+    @dispositivos.setter
+    def dispositivos(self, dispositivos: str):
+        self.__dispositivos = dispositivos
 
     def agregar_dispositivo(self, dispositivo):
         self.dispositivos.append(dispositivo)

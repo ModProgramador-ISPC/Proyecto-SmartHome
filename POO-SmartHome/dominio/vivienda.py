@@ -2,8 +2,8 @@ class Vivienda:
     def __init__(self, nombre: str, id: int = None):
         self.__id = id
         self.__nombre = nombre
-        self.habitaciones =  []
-        self.usuarios = []
+        self.__habitaciones =  []
+        self.__usuarios = []
 
         if not isinstance(nombre, str):
             raise ValueError("El nombre debe ser una cadena de texto")
@@ -35,6 +35,22 @@ class Vivienda:
     @nombre.setter
     def nombre(self, nombre: str):
         self.__nombre = nombre
+
+    @property
+    def habitaciones(self):
+        return self.__habitaciones
+
+    @habitaciones.setter
+    def habitaciones(self, habitaciones):
+        self.__habitaciones = habitaciones
+
+    @property
+    def usuarios(self):
+        return self.__usuarios
+
+    @usuarios.setter
+    def usuarios(self, usuarios):
+        self.__usuarios = usuarios
             
     def agregar_habitacion(self, habitacion):
         self.habitaciones.append(habitacion)

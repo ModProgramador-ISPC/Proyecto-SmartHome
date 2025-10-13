@@ -4,7 +4,7 @@ class Dispositivo:
         self.__nombre = nombre
         if not nombre or str(nombre).strip() == "":
             raise ValueError("El nombre no puede estar vacío")
-        self.marca = marca
+        self.__marca = marca
         self.__modelo = modelo
         self.__estado = estado
         self.__id_tipo = id_tipo
@@ -26,6 +26,14 @@ class Dispositivo:
     @nombre.setter
     def nombre(self, nombre_: str):
         self.__nombre = nombre_
+
+    @property
+    def marca(self):
+        return self.__marca
+
+    @marca.setter
+    def marca(self, marca_: str):
+        self.__marca = marca_
 
     @property
     def modelo(self):
