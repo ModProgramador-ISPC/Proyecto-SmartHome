@@ -8,7 +8,7 @@ class Usuario:
         self.__telefono = telefono
         self.__password = password
         self.__rol = rol
-        self.viviendas = viviendas
+        self.__viviendas = viviendas
 
         if not isinstance(nombre, str):
             raise ValueError("El nombre debe ser una cadena de texto")
@@ -69,6 +69,14 @@ class Usuario:
     @rol.setter
     def rol(self, rol: str):
         self.__rol = rol
+
+    @property
+    def viviendas(self):
+        return self.__viviendas
+
+    @viviendas.setter
+    def viviendas(self, viviendas ):
+        self.__viviendas = viviendas
     
     def agregar_vivienda(self, vivienda):
         self.viviendas.append(vivienda)
