@@ -10,7 +10,7 @@ class HabitacionDao(DataAccessDao):
         with connect_to_mysql() as conn:
             try:
                 cursor = conn.cursor()
-                query = "SELECT * FROM habitacion WHERE id=%s"
+                query = "SELECT * FROM habitaciones WHERE id=%s"
                 cursor.execute(query, (id,))
                 row = cursor.fetchone()
                 if row:
@@ -19,15 +19,14 @@ class HabitacionDao(DataAccessDao):
             except mysql.connector.Error as err:
                 raise err
 
-    #conn = connect_to_mysql()
     def get_all(self) -> list:
         with connect_to_mysql() as conn:
             try:
                 cursor = conn.cursor()
-                query = "SELECT * FROM habitacion"
+                query = "SELECT * FROM habitaciones"
                 cursor.execute(query)
                 rows = cursor.fetchall()
-                return [Habitacion(row[0], row[1]) for row in rows]
+                return [Habitacion(row[1], row[0]) for row in rows]
             except mysql.connector.Error as err:
                 raise err
 

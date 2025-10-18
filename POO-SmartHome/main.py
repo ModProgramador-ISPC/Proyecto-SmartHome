@@ -2,9 +2,13 @@ from dominio.usuario import Usuario
 from dominio.dispositivo import Dispositivo
 from dao.usuario_dao import UsuarioDao
 from dao.dispositivo_dao import DispositivoDao
+from dao.habitacion_dao import HabitacionDao
+from dao.tipo_dao import TipoDao
 
 usuario_dao = UsuarioDao()
 dispositivo_dao = DispositivoDao()
+habitacion_dao = HabitacionDao()
+tipo_dao = TipoDao()
 
 def main():
 
@@ -118,6 +122,32 @@ def consultar_dispositivos():
     else:
         print("No hay dispositivos registrados")
 
+def consultar_habitaciones():
+    print(f"\n--- Elija el numero de la habitacion ---")
+    habitaciones = habitacion_dao.get_all()
+    lista_habitaciones = []
+    if habitaciones:
+        for i, hab in enumerate(habitaciones, 1):
+            print(f"{i}. {hab.nombre}")
+            lista_habitaciones.append({'id': hab.id, 'nombre': hab.nombre})
+        
+        return lista_habitaciones
+    else:
+        print("No hay dispositivos registrados")
+
+def consultar_tipos_dispositivos():
+    print(f"\n--- Elija el numero de tipo de dispositivo ---")
+    tipo_disp = tipo_dao.get_all()
+    lista_tipos_disp = []
+    if tipo_disp:
+        for i, tipo in enumerate(tipo_disp, 1):
+            print(f"{i}. {tipo.nombre}")
+            lista_tipos_disp.append({'id': tipo.id, 'nombre': tipo.nombre})
+
+        return lista_tipos_disp
+    else:
+        print("No hay dispositivos registrados")
+
 def gestionar_dispositivos():
     while True:
         print("\n--- Gestión de Dispositivos (CRUD) ---")
@@ -136,16 +166,18 @@ def gestionar_dispositivos():
                 marca = input("Marca: ")
                 modelo = input("Modelo: ")
                 estado = input("¿Encendido? (s/n): ").lower() == "s"
-                id_tipo = int(input("ID del tipo de dispositivo: "))
-                id_habitacion = int(input("ID de la habitación: "))
+                lista_tipos_disp = consultar_tipos_dispositivos()
+                id_tipo = int(input("Numero del tipo de dispositivo: ")) -1
+                lista_habitaciones = consultar_habitaciones()
+                id_habitacion = int(input("Numero de la habitación: ")) -1
 
                 dispositivo = Dispositivo(
                     nombre=nombre,
                     marca=marca,
                     modelo=modelo,
                     estado=estado,
-                    id_tipo=id_tipo,
-                    id_habitacion=id_habitacion
+                    id_tipo=lista_tipos_disp[id_tipo]['id'],
+                    id_habitacion=lista_habitaciones[id_habitacion]['id']
                 )
                 dispositivo_dao.create(dispositivo)
                 print(f"Dispositivo '{nombre}' creado")
@@ -167,11 +199,12 @@ def gestionar_dispositivos():
                         nuevo_nombre = input("Nuevo nombre: ")
                         nueva_marca = input("Nueva marca: ")
                         nuevo_modelo = input("Nuevo modelo: ")
-                        nuevo_tipo = input("Nuevo tipo: ")
+                        lista_tipos_disp = consultar_tipos_dispositivos()
+                        nuevo_tipo = int(input("Numero de tipo de disp: ")) -1
                         disp.nombre = nuevo_nombre
                         disp.marca = nueva_marca
                         disp.modelo = nuevo_modelo
-                        disp.tipo = nuevo_tipo
+                        disp.tipo = lista_tipos_disp[nuevo_tipo]['id']
                         dispositivo_dao.update(disp)
                         print("Dispositivo actualizado")
                     else:
