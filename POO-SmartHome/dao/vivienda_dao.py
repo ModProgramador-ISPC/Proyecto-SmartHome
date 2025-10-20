@@ -1,68 +1,61 @@
+from dao.interfaces.vivienda_interfaz import ViviendaDaoInterface
 from dominio.vivienda import Vivienda
 from conn.conexion_bd import connect_to_mysql
-from interfaces.data_access_dao import DataAccessDao
+import mysql.connector
 
-class ViviendaDAO(DataAccessDao):
-    def __init__(self):
-        self.conn = connect_to_mysql()
+class ViviendaDao(ViviendaDaoInterface):
+    def get(self, id):
+        with connect_to_mysql() as conn:
+            try:
+                cursor = conn.cursor()
+                query = "SELECT * FROM viviendas WHERE id=%s"
+                cursor.execute(query, (id,))
+                row = cursor.fetchone()
+                if row:
+                    return Vivienda(row[0], row[1], row[2], row[3])
+                return None
+            except mysql.connector.Error as err:
+                raise err
+
+    def get_all(self) -> list:
+        with connect_to_mysql() as conn:
+            try:
+                cursor = conn.cursor()
+                query = "SELECT * FROM viviendas"
+                cursor.execute(query)
+                rows = cursor.fetchall()
+                return [Vivienda(row[0], row[1], row[2], row[3]) for row in rows]
+            except mysql.connector.Error as err:
+                raise err
 
     def create(self, vivienda: Vivienda):
-        cursor = self.conn.cursor()
-        cursor.execute(
-            "INSERT INTO viviendas (nombre) VALUES (%s)",
-            (vivienda.nombre,)
-        )
-        vivienda.id = cursor.lastrowid
-        self.conn.commit()
-
-    def get(self, id: int):
-        cursor = self.conn.cursor()
-        cursor.execute(
-            "SELECT id, nombre FROM viviendas WHERE id = %s",
-            (id,)
-        )
-        fila = cursor.fetchone()
-        if fila:
-            return Vivienda(nombre=fila[1], id=fila[0])
-        return None
-
-    def get_all(self):
-        cursor = self.conn.cursor()
-        cursor.execute("SELECT id, nombre FROM viviendas")
-        filas = cursor.fetchall()
-        return [Vivienda(nombre=f[1], id=f[0]) for f in filas]
+        with connect_to_mysql() as conn:
+            try:
+                cursor = conn.cursor()
+                query = "INSERT INTO viviendas(id, nombre, direccion, id_usuario) VALUES (%s, %s, %s, %s)"
+                cursor.execute(query, (vivienda.id, vivienda.nombre, vivienda.direccion, vivienda.id_usuario))
+                conn.commit()
+            except mysql.connector.Error as err:
+                raise err
 
     def update(self, vivienda: Vivienda):
-        cursor = self.conn.cursor()
-        cursor.execute(
-            "UPDATE viviendas SET nombre = %s WHERE id = %s",
-            (vivienda.nombre, vivienda.id)
-        )
-        self.conn.commit()
+        with connect_to_mysql() as conn:
+            try:
+                cursor = conn.cursor()
+                query = "UPDATE viviendas SET nombre=%s, direccion=%s, id_usuario=%s WHERE id=%s"
+                cursor.execute(query, (vivienda.nombre, vivienda.direccion, vivienda.id_usuario, vivienda.id))
+                conn.commit()
+            except mysql.connector.Error as err:
+                raise err
 
-    def delete(self, id: int):
-        cursor = self.conn.cursor()
-        cursor.execute(
-            "DELETE FROM viviendas WHERE id = %s",
-            (id,)
-        )
-        self.conn.commit()
+    def delete(self, id):
+        with connect_to_mysql() as conn:
+            try:
+                cursor = conn.cursor()
+                query = "DELETE FROM viviendas WHERE id=%s"
+                cursor.execute(query, (id,))
+                conn.commit()
+            except mysql.connector.Error as err:
+                raise err
 
-    def agregar_usuario(self, vivienda_id: int, usuario_id: int):
-        pass
-
-    def eliminar_usuario(self, vivienda_id: int, usuario_id: int):
-        pass
-
-    def agregar_habitacion(self, vivienda_id: int, habitacion_id: int):
-        pass
-
-    def eliminar_habitacion(self, vivienda_id: int, habitacion_id: int):
-        pass
-
-    def obtener_info(self, vivienda_id: int):
-        vivienda = self.get(vivienda_id)
-        if vivienda:
-            return vivienda.obtener_info()
-        return {}
 

@@ -1,11 +1,11 @@
+from dao.interfaces.dispositivo_interfaz import DispositivoDaoInterface
 from conn.conexion_bd import connect_to_mysql 
 import mysql.connector
-from dao.interfaces.data_access_dao import DataAccessDao
 from dominio.dispositivo import Dispositivo
-from mysql.connector import errorcode
 
 
-class DispositivoDao(DataAccessDao):
+
+class DispositivoDao(DispositivoDaoInterface):
     def get(self, id):
         with connect_to_mysql() as conn:
             try:
