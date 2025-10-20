@@ -1,11 +1,11 @@
 from conn.conexion_bd import connect_to_mysql 
 import mysql.connector
-from .interfaces.habitacion_interfaz import DataAccessDao
+from dao.interfaces.habitacion_interfaz import HabitacionDaoInterfaz
 from dominio.habitacion import Habitacion
-from mysql.connector import errorcode
 
 
-class HabitacionDao(DataAccessDao):
+
+class HabitacionDao(HabitacionDaoInterfaz):
     def get(self, id):
         with connect_to_mysql() as conn:
             try:

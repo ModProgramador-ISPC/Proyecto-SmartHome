@@ -1,11 +1,10 @@
 from conn.conexion_bd import connect_to_mysql 
 import mysql.connector
-from .interfaces.tipo_interfaz import DataAccessDao
+from dao.interfaces.tipo_interfaz import TipoDaoInterfaz
 from dominio.tipo import Tipo
-from mysql.connector import errorcode
 
 
-class TipoDao(DataAccessDao):
+class TipoDao(TipoDaoInterfaz):
     def get(self, id):
         with connect_to_mysql() as conn:
             try:

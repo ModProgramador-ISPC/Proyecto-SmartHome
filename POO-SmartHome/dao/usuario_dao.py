@@ -1,11 +1,11 @@
+from dao.interfaces.usuario_interfaz import UsuarioDaoInterfaz
 from conn.conexion_bd import connect_to_mysql 
 import mysql.connector
 from .interfaces.usuario_interfaz import DataAccessDao
 from dominio.usuario import Usuario
-from mysql.connector import errorcode
 
 
-class UsuarioDao(DataAccessDao):
+class UsuarioDao(UsuarioDaoInterfaz):
     def get(self, dni):
         with connect_to_mysql() as conn:
             try:
